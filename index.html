@@ -4,19 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GV3 - IA Grátis para Programadores</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{ --bg:#07030F; --sidebar:#0A0518; --card:#160B2E; --border:#2E1A66; --roxo:#7C3AED; --roxo2:#A78BFA; --texto:#EDE9FE; --cinza:#9B8ED1; }
-  *{box-sizing:border-box} body{margin:0;font-family:【entity-Inter¦canonical_name=Inter】,system-ui,Arial,sans-serif;background:var(--bg);color:var(--texto);overflow:hidden}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--texto);overflow:hidden}
   ::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-thumb{background:#2E1A66;border-radius:99px}
   .app{display:flex;height:100vh;position:relative}
-  .app:before{content:"";position:fixed;inset:0;pointer-events:none;background:
-    radial-gradient(700px 400px at 15% -10%, rgba(124,58,237,.28), transparent 60%),
-    radial-gradient(600px 400px at 90% 10%, rgba(168,85,247,.18), transparent 60%),
-    radial-gradient(500px 300px at 50% 110%, rgba(76,29,149,.35), transparent 60%);z-index:0}
+  .app:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 400px at 15% -10%, rgba(124,58,237,.28), transparent 60%),radial-gradient(600px 400px at 90% 10%, rgba(168,85,247,.16), transparent 60%),radial-gradient(500px 300px at 50% 110%, rgba(76,29,149,.35), transparent 60%);z-index:0}
   aside{width:288px;background:rgba(10,5,24,.92);backdrop-filter:blur(12px);border-right:1px solid #211144;padding:22px 14px;display:flex;flex-direction:column;gap:16px;flex-shrink:0;position:relative;z-index:2}
   .logo{font-size:26px;font-weight:900;letter-spacing:1px;padding:0 6px;display:flex;align-items:center;gap:8px} .logo span{color:#fff;background:linear-gradient(135deg,#7C3AED,#A78BFA,#E879F9);padding:3px 11px;border-radius:12px;box-shadow:0 10px 30px rgba(124,58,237,.55)}
-  .logo small{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#A78BFA;background:#1E1145;border:1px solid #3B1F7A;padding:4px 7px;border-radius:99px}
+  .logo small{font-size:10px;font-weight:700;letter-spacing:1.2px;color:#A78BFA;background:#1E1145;border:1px solid #3B1F7A;padding:4px 7px;border-radius:99px}
   .btn-novo{background:linear-gradient(135deg,#7C3AED,#A78BFA,#C084FC);border:0;color:#fff;padding:14px 16px;border-radius:14px;text-align:left;cursor:pointer;font-weight:800;font-size:14px;box-shadow:0 10px 30px rgba(124,58,237,.45);transition:.2s}
   .btn-novo:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(124,58,237,.6)}
   .label{font-size:10.5px;letter-spacing:1.2px;color:var(--cinza);text-transform:uppercase;padding:0 8px;font-weight:700}
@@ -38,16 +35,19 @@
   main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:1}
   .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
   .topbar b{font-size:13px} .topbar span{font-size:12px;color:#9B8ED1}
-  .centro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+  .centro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow-y:auto}
   .pill-top{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;justify-content:center}
-  .pill-top span{font-size:11px;font-weight:700;letter-spacing:.5px;background:#1E1145;border:1px solid #3B1F7A;color:#C4B5FD;padding:7px 11px;border-radius:99px}
+  .pill-top span{font-size:11px;font-weight:700;letter-spacing:.5px;background:#1E1145;border:1px solid #3B1F7A;color:#C4B5FD;padding:7px 11px;border-radius:99px;cursor:pointer;transition:.15s}
+  .pill-top span:hover{border-color:#A78BFA;background:#2E1A66;color:#fff}
   .centro h1{font-size:52px;font-weight:900;margin:0;line-height:1.05;letter-spacing:-1px}
   .centro h1 em{font-style:normal;background:linear-gradient(90deg,#A78BFA,#E879F9,#7C3AED);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .centro p{color:#B8AEE6;font-size:15px;margin:14px 0 22px;max-width:520px;line-height:1.6}
-  .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:720px}
-  .chip{background:rgba(22,11,46,.9);border:1px solid #2E1A66;border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;min-width:165px;flex:1;transition:.2s}
+  .centro p{color:#B8AEE6;font-size:15px;margin:14px 0 22px;max-width:560px;line-height:1.6}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:760px}
+  .chip{background:rgba(22,11,46,.9);border:1px solid #2E1A66;border-radius:16px;padding:14px;text-align:left;cursor:pointer;min-width:170px;flex:1;transition:.2s}
   .chip:hover{border-color:#7C3AED;transform:translateY(-2px);box-shadow:0 12px 28px rgba(124,58,237,.25)}
-  .chip b{font-size:13px;display:block;margin-bottom:4px} .chip span{font-size:12px;color:#9B8ED1;line-height:1.4;display:block}
+  .chip b{font-size:13.5px;display:block;margin-bottom:4px} .chip span{font-size:12px;color:#9B8ED1;line-height:1.4;display:block}
+  .mini-code{margin-top:18px;background:#0A0518;border:1px solid #2E1A66;border-radius:14px;padding:12px 16px;text-align:left;font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:1.7;color:#C4B5FD;max-width:560px;width:100%}
+  .mini-code .k{color:#E879F9} .mini-code .f{color:#A78BFA} .mini-code .s{color:#6EE7B7} .mini-code .c{color:#7A6AAE}
   #topoChat{display:none;justify-content:space-between;align-items:center;padding:0 24px;max-width:860px;width:100%;margin:0 auto}
   #chat{flex:1;overflow-y:auto;padding:20px 24px;display:none;flex-direction:column;gap:16px;max-width:860px;width:100%;margin:0 auto}
   .msg{max-width:88%;padding:15px 17px;border-radius:18px;line-height:1.65;font-size:14.5px;white-space:pre-wrap;box-shadow:0 6px 20px rgba(0,0,0,.22)}
@@ -74,7 +74,7 @@
 <body>
 <div class="app">
   <aside>
-    <div class="logo">GV<span>3</span> <small>PARA PLAYERS</small></div>
+    <div class="logo">GV<span>3</span> <small>PROGRAMAÇÃO TOTAL</small></div>
     <button class="btn-novo" onclick="novaConversa()">+ Novo chat</button>
     <div class="label">Fixados</div>
     <div id="fixados"></div>
@@ -83,29 +83,38 @@
     <div class="user"><div class="avatar">GV</div><div style="flex:1"><b style="font-size:13.5px">GV3 User</b><div style="font-size:11.5px;color:#9B8ED1">Gratuito - Chave pronta</div></div><span class="badge-online">● Online</span></div>
   </aside>
   <main>
-    <div class="topbar"><div><b>GV3</b> <span>• IA para quem programa</span></div><div><span style="background:#1E1145;border:1px solid #3B1F7A;padding:6px 10px;border-radius:99px;font-size:11.5px;color:#C4B5FD">⚡ 100% Grátis • Sem login</span></div></div>
+    <div class="topbar"><div><b>GV3</b> <span>• Programação Total</span></div><div><span style="background:#1E1145;border:1px solid #3B1F7A;padding:6px 10px;border-radius:99px;font-size:11.5px;color:#C4B5FD">100% Grátis • Sem login • Todas linguagens</span></div></div>
     <div class="centro" id="centro">
-      <div class="pill-top"><span>JAVA</span><span>VELOCITY</span><span>PAPER</span><span>PLUGINS</span><span>【entity-MINECRAFT¦canonical_name=MINECRAFT】</span></div>
-      <h1>Por onde<br><em>começamos?</em></h1>
-      <p>A IA feita para quem joga e programa. Corrige seu erro, cria seu plugin e explica seu código. Pode mandar foto com <b style="color:#fff">Ctrl + V</b> ou no botão <b style="color:#fff">+</b>.</p>
-      <div class="chips">
-        <div class="chip" onclick="usarSugestao('Como criar um plugin de /kit para Paper 1.8.8?')"><b>🧩 Criar plugin</b><span>Um /kit completo para Paper 1.8.8</span></div>
-        <div class="chip" onclick="usarSugestao('Meu servidor está com lag, como otimizar?')"><b>⚡ Otimizar servidor</b><span>Tira o lag do seu Lobby e BedWars</span></div>
-        <div class="chip" onclick="usarSugestao('Corrigir erro no console do Velocity')"><b>🐛 Corrigir erro</b><span>Manda print do erro com Ctrl + V</span></div>
-        <div class="chip" onclick="usarSugestao('Como configurar MOTD no velocity.toml?')"><b>🎨 MOTD KAZUKO</b><span>MOTD bonito para online e manutenção</span></div>
+      <div class="pill-top">
+        <span onclick="usarSugestao('Me ajuda com Python: ')">PYTHON</span>
+        <span onclick="usarSugestao('Me ajuda com JavaScript: ')">JAVASCRIPT</span>
+        <span onclick="usarSugestao('Me ajuda com Java: ')">JAVA</span>
+        <span onclick="usarSugestao('Me ajuda com HTML e CSS: ')">HTML / CSS</span>
+        <span onclick="usarSugestao('Me ajuda com C++: ')">C++</span>
+        <span onclick="usarSugestao('Me ajuda com SQL: ')">SQL</span>
+        <span onclick="usarSugestao('Me ajuda com TypeScript: ')">TYPESCRIPT</span>
       </div>
+      <h1>Código, erro, projeto.<br><em>Resolve tudo aqui.</em></h1>
+      <p>A IA feita para quem programa de verdade. De Python a Java, de site a bot, de erro a projeto completo. Cola seu código ou manda foto do erro com <b style="color:#fff">Ctrl + V</b> ou no botão <b style="color:#fff">+</b>.</p>
+      <div class="chips">
+        <div class="chip" onclick="usarSugestao('Corrija esse erro para mim: ')"><b>Corrigir erro</b><span>Manda print do erro ou cola o código</span></div>
+        <div class="chip" onclick="usarSugestao('Crie um projeto completo de ')"><b>Criar projeto</b><span>Site, bot, sistema, app do zero</span></div>
+        <div class="chip" onclick="usarSugestao('Explica esse código linha por linha: ')"><b>Explicar código</b><span>Entenda o que cada linha faz</span></div>
+        <div class="chip" onclick="usarSugestao('Otimize esse código e deixe mais rápido e limpo: ')"><b>Otimizar código</b><span>Mais rápido, mais limpo, sem bug</span></div>
+      </div>
+      <div class="mini-code"><span class="c">// GV3 - Programação Total</span><br><span class="k">function</span> <span class="f">criarProjeto</span>(<span class="s">ideia</span>) {<br>&nbsp;&nbsp;<span class="k">return</span> <span class="s">GV3.resolve(ideia)</span>; <span class="c">// sem erro, sem enrolação</span><br>}</div>
     </div>
-    <div id="topoChat"><b id="tituloChat">Conversa</b><span style="font-size:12px;color:#9B8ED1">GV3 - Programação</span></div>
+    <div id="topoChat"><b id="tituloChat">Conversa</b><span style="font-size:12px;color:#9B8ED1">GV3 - Programação Total</span></div>
     <div id="chat"></div>
     <div class="preview" id="preview"><img id="previewImg" src=""><div><b style="font-size:13px">Foto pronta</b><div style="font-size:12px;color:#9B8ED1">Vai ser enviada junto com sua pergunta</div></div><button onclick="removerImagem()">Remover foto</button></div>
     <div class="barra-fixa">
       <div class="barra">
         <button class="icon-btn" onclick="document.getElementById('inputFoto').click()">+</button>
         <input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="fotoSelecionada(this)">
-        <input id="entrada" placeholder="Pergunte ao GV3 ou cole uma foto com Ctrl + V" onkeydown="if(event.key==='Enter') enviar()">
+        <input id="entrada" placeholder="Pergunte qualquer coisa de programação ou cole uma foto com Ctrl + V" onkeydown="if(event.key==='Enter') enviar()">
         <button class="send-btn" onclick="enviar()">↑</button>
       </div>
-      <div class="aviso">GV3 pode cometer erros. Confira o código antes de usar no seu servidor.</div>
+      <div class="aviso">GV3 pode cometer erros. Teste o código antes de usar no seu projeto.</div>
     </div>
   </main>
 </div>
@@ -127,7 +136,7 @@ let imagemColada = null;
 historico = [...new Set(historico)];
 fixados = [...new Set(fixados)];
 function salvarTudo(){ localStorage.setItem('gv3_hist', JSON.stringify(historico)); localStorage.setItem('gv3_conversas', JSON.stringify(conversas)); localStorage.setItem('gv3_fixados', JSON.stringify(fixados)); }
-function usarSugestao(texto){ entrada.value = texto; enviar(); }
+function usarSugestao(texto){ entrada.value = texto; entrada.focus(); }
 function fotoSelecionada(input){ let file = input.files[0]; if(!file) return; let reader = new FileReader(); reader.onload = (ev) => { imagemColada = ev.target.result; previewImg.src = imagemColada; previewEl.style.display = 'flex'; entrada.focus(); }; reader.readAsDataURL(file); }
 document.addEventListener('paste', (e) => { let itens = e.clipboardData.items; for(let item of itens){ if(item.type.indexOf('image') !== -1){ let file = item.getAsFile(); let reader = new FileReader(); reader.onload = (ev) => { imagemColada = ev.target.result; previewImg.src = imagemColada; previewEl.style.display = 'flex'; entrada.focus(); }; reader.readAsDataURL(file); e.preventDefault(); } } });
 function removerImagem(){ imagemColada = null; previewEl.style.display = 'none'; previewImg.src = ''; document.getElementById('inputFoto').value = ''; }
@@ -150,7 +159,7 @@ function copiar(btn){ navigator.clipboard.writeText(btn.closest('.code-block').q
 function addMsg(texto, tipo, imagem = null, salvar = true){ let d = document.createElement('div'); d.className = 'msg ' + (tipo === 'user' ? 'user-msg' : 'ai-msg'); d.innerHTML = tipo === 'ai' ? formatar(texto) : escapeHtml(texto); if(imagem){ let img = document.createElement('img'); img.src = imagem; d.appendChild(img); } chat.appendChild(d); chat.scrollTop = chat.scrollHeight; if(salvar && conversaAtual){ if(!conversas[conversaAtual]) conversas[conversaAtual] = []; conversas[conversaAtual].push({ tipo, texto, imagem }); salvarTudo(); } return d; }
 function novaConversa(){ conversaAtual = null; chat.innerHTML = ''; chat.style.display = 'none'; topoChat.style.display = 'none'; centro.style.display = 'flex'; entrada.value = ''; removerImagem(); entrada.focus(); renderHist(); }
 function abrirRecente(titulo){ conversaAtual = titulo; centro.style.display = 'none'; chat.style.display = 'flex'; topoChat.style.display = 'flex'; tituloChat.textContent = titulo.slice(0, 60); chat.innerHTML = ''; let msgs = conversas[titulo] || [{ tipo:'user', texto: titulo }]; msgs.forEach(m => addMsg(m.texto, m.tipo, m.imagem || null, false)); renderHist(); entrada.focus(); }
-async function enviar(){ let texto = entrada.value.trim(); if(!texto && !imagemColada) return; if(!texto) texto = 'O que tem nessa foto? Explica o erro e como corrigir.'; centro.style.display = 'none'; chat.style.display = 'flex'; topoChat.style.display = 'flex'; if(!conversaAtual){ conversaAtual = texto; conversas[conversaAtual] = []; historico = historico.filter(h => h !== texto); historico.unshift(texto); historico = historico.slice(0, 20); salvarTudo(); renderHist(); } tituloChat.textContent = conversaAtual.slice(0, 60); let imgParaEnviar = imagemColada; addMsg(texto, 'user', imgParaEnviar); entrada.value = ''; removerImagem(); let loading = document.createElement('div'); loading.className = 'msg ai-msg'; loading.textContent = 'GV3 digitando...'; chat.appendChild(loading); chat.scrollTop = chat.scrollHeight; try{ let r = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ messages:[{role:'system',content:'Você é o GV3, especialista em programação. Responda em português brasileiro, sempre com código comentado e simples.'},{role:'user',content:texto}], image: imgParaEnviar }) }); let j = await r.json(); loading.remove(); addMsg(j.reply || 'Erro ao responder', 'ai'); } catch(e){ loading.remove(); addMsg('Erro ao conectar no GV3. Tenta de novo.', 'ai'); } }
+async function enviar(){ let texto = entrada.value.trim(); if(!texto && !imagemColada) return; if(!texto) texto = 'O que tem nessa foto? Explica o erro e como corrigir.'; centro.style.display = 'none'; chat.style.display = 'flex'; topoChat.style.display = 'flex'; if(!conversaAtual){ conversaAtual = texto; conversas[conversaAtual] = []; historico = historico.filter(h => h !== texto); historico.unshift(texto); historico = historico.slice(0, 20); salvarTudo(); renderHist(); } tituloChat.textContent = conversaAtual.slice(0, 60); let imgParaEnviar = imagemColada; addMsg(texto, 'user', imgParaEnviar); entrada.value = ''; removerImagem(); let loading = document.createElement('div'); loading.className = 'msg ai-msg'; loading.textContent = 'GV3 digitando...'; chat.appendChild(loading); chat.scrollTop = chat.scrollHeight; try{ let r = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ messages:[{role:'system',content:'Você é o GV3, especialista em programação total. Responda em português brasileiro, sempre com código comentado e simples, para qualquer linguagem.'},{role:'user',content:texto}], image: imgParaEnviar }) }); let j = await r.json(); loading.remove(); addMsg(j.reply || 'Erro ao responder', 'ai'); } catch(e){ loading.remove(); addMsg('Erro ao conectar no GV3. Tenta de novo.', 'ai'); } }
 </script>
 </body>
 </html>
