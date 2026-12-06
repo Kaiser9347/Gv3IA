@@ -3,7 +3,7 @@
   if(!process.env.GROQ_KEY) return res.status(500).json({error:'GROQ_KEY faltando na Vercel.'});
   try{
     const { messages, image } = req.body;
-    let model = 'llama-3.1-8b-instant';
+    let model = 'openai/gpt-oss-20b';
     let finalMessages = messages;
     if(image){
       model = 'meta-llama/llama-4-scout-17b-16e-instruct';
