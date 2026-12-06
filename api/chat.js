@@ -1,4 +1,4 @@
-export default async function handler(req, res){
+﻿export default async function handler(req, res){
   if(req.method !== 'POST') return res.status(405).json({error:'Method not allowed'});
   if(!process.env.GROQ_KEY) return res.status(500).json({error:'GROQ_KEY faltando na Vercel.'});
   try{
@@ -9,7 +9,7 @@ export default async function handler(req, res){
       model = 'meta-llama/llama-4-scout-17b-16e-instruct';
       let pergunta = messages[messages.length - 1].content;
       finalMessages = [
-        { role:'system', content:'Você é o GV3, especialista em programação. Responda em português brasileiro. Se o usuário mandar foto de código ou erro, explique o que está na foto e como corrigir.' },
+        { role:'system', content:'Voce e o GV3, especialista em programacao. Responda em portugues.' },
         { role:'user', content:[
           { type:'text', text: pergunta },
           { type:'image_url', image_url:{ url: image } }
