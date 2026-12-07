@@ -8,211 +8,261 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Inter,'Segoe UI',system-ui,sans-serif;background:#1E1E1E;color:#E8E8E8;display:flex;height:100vh;overflow:hidden}
-/* SIDEBAR - IGUAL CLAUDE */
-.sidebar{width:265px;background:#171717;border-right:1px solid #2A2A2A;display:flex;flex-direction:column;padding:14px 12px;flex-shrink:0}
-.side-top{display:flex;align-items:center;gap:9px;padding:6px 8px 16px}
-.side-top img{width:30px;height:30px;border-radius:8px;object-fit:cover}
-.side-top b{font-family:Georgia,serif;font-weight:400;font-size:21px;letter-spacing:.2px}
-.side-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:14px;color:#D6D6D6}
-.side-item:hover{background:#262626}
-.side-item.active{background:#2A2A2A}
-.side-item span.icon{font-size:16px;width:20px;text-align:center}
-.badge{font-size:10px;background:#2A2A2A;color:#7BA7FF;padding:3px 7px;border-radius:20px;margin-left:auto}
-.divider{height:1px;background:#2A2A2A;margin:14px 8px}
-.side-label{display:flex;justify-content:space-between;align-items:center;padding:0 10px 8px;font-size:13px;color:#B8B8B8}
+button{cursor:pointer}
+/* SIDEBAR */
+.sidebar{width:270px;background:#171717;border-right:1px solid #2A2A2A;display:flex;flex-direction:column;padding:14px 12px;flex-shrink:0}
+.logo-area{display:flex;align-items:center;gap:10px;padding:6px 8px 16px}
+.logo-area img{width:32px;height:32px;border-radius:8px;object-fit:cover}
+.logo-area b{font-family:Georgia,serif;font-weight:400;font-size:22px}
+.logo-area small{display:block;font-size:11px;color:#9A9A9A;font-family:Inter,sans-serif}
+.new-chat{background:#D97757;color:#fff;border:none;padding:12px;border-radius:12px;font-size:14px;font-weight:600;margin-bottom:14px}
+.new-chat:hover{background:#C96442}
+.search-box{background:#262626;border:1px solid #333;border-radius:10px;padding:9px 11px;display:flex;gap:8px;margin-bottom:12px}
+.search-box input{background:transparent;border:none;outline:none;color:#fff;width:100%;font-size:13px}
+.recents-label{font-size:11px;color:#9A9A9A;text-transform:uppercase;letter-spacing:1px;padding:0 10px 8px}
 .recents{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
-.recent{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14px;color:#D6D6D6}
+.recent{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:10px;font-size:14px;color:#D6D6D6}
 .recent:hover,.recent.active{background:#262626}
 .recent span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.dots{opacity:0;font-size:18px;padding:0 4px}
-.recent:hover .dots{opacity:1}
-.menu{position:absolute;background:#2A2A2A;border:1px solid #3A3A3A;border-radius:12px;overflow:hidden;z-index:100;min-width:150px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.menu button{display:block;width:100%;text-align:left;background:none;border:none;color:#fff;padding:11px 14px;cursor:pointer;font-size:14px}
+.recent .actions{display:flex;gap:4px;opacity:0}
+.recent:hover .actions{opacity:1}
+.recent .actions button{background:none;border:none;color:#B8B8B8;font-size:14px;padding:2px 5px;border-radius:6px}
+.recent .actions button:hover{background:#3A3A3A;color:#fff}
+.recent.pinned{border-left:2px solid #D97757}
+.menu{position:absolute;background:#2A2A2A;border:1px solid #3A3A3A;border-radius:12px;overflow:hidden;z-index:100;min-width:160px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.menu button{display:block;width:100%;text-align:left;background:none;border:none;color:#fff;padding:11px 14px;font-size:14px}
 .menu button:hover{background:#3A3A3A}
-.side-bottom{border-top:1px solid #2A2A2A;padding-top:12px;display:flex;align-items:center;justify-content:space-between;padding:12px 10px 4px}
-.user-info{display:flex;align-items:center;gap:9px}
-.user-avatar{width:28px;height:28px;border-radius:50%;background:#D97757;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;overflow:hidden}
-.user-avatar img{width:100%;height:100%;object-fit:cover}
-.user-info b{font-size:13px;font-weight:600}
-.user-info small{font-size:11px;color:#9A9A9A}
+.side-bottom{border-top:1px solid #2A2A2A;padding:12px 10px 4px;display:flex;align-items:center;gap:9px}
+.side-bottom img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.side-bottom b{font-size:13px}
+.side-bottom small{font-size:11px;color:#9A9A9A}
 /* MAIN */
-.main{flex:1;display:flex;flex-direction:column;position:relative}
-.topbar{display:flex;justify-content:center;align-items:center;padding:14px;position:relative}
-.promo{background:#262626;border:1px solid #333;padding:7px 12px;border-radius:20px;font-size:13px;color:#B8B8B8}
-.promo a{color:#7BA7FF;text-decoration:none;margin-left:6px}
-.top-right{position:absolute;right:18px;top:14px;font-size:18px;color:#B8B8B8;cursor:pointer}
-.chat{flex:1;overflow-y:auto;padding:20px;max-width:820px;width:100%;margin:0 auto;display:none}
-.chat.show{display:block}
-.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;max-width:820px;width:100%;margin:0 auto}
-.center-title{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:42px;font-weight:400;margin-bottom:32px;text-align:center}
-.star{color:#D97757;font-size:36px}
-.input-wrap{width:100%;max-width:720px;background:#2A2A2A;border:1px solid #3A3A3A;border-radius:18px;padding:14px 16px}
-.input-wrap textarea{width:100%;background:transparent;border:none;color:#fff;resize:none;outline:none;font-size:16px;font-family:inherit;min-height:28px}
-.input-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.input-left{display:flex;align-items:center;gap:8px}
-.plus-btn{width:32px;height:32px;border-radius:50%;background:#3A3A3A;border:none;color:#fff;font-size:20px;cursor:pointer}
-.toggle{background:#3A3A3A;border-radius:20px;padding:3px;display:flex;gap:2px}
-.toggle button{background:transparent;border:none;color:#B8B8B8;padding:6px 12px;border-radius:16px;cursor:pointer;font-size:13px}
-.toggle button.active{background:#4A4A4A;color:#fff}
-.model{font-size:13px;color:#B8B8B8;display:flex;align-items:center;gap:5px}
-.mic{font-size:18px;color:#B8B8B8;cursor:pointer}
-.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
-.pill{background:#262626;border:1px solid #333;color:#D6D6D6;padding:8px 13px;border-radius:20px;cursor:pointer;font-size:13px;display:flex;gap:6px;align-items:center}
-.pill:hover{border-color:#555}
-.preview{display:none;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.preview img{width:90px;height:90px;object-fit:cover;border-radius:10px}
-.msg{margin-bottom:26px;display:flex;gap:12px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #2A2A2A}
+.topbar b{font-family:Georgia,serif;font-weight:400}
+.topbar .online{background:#1E3A2A;color:#7EDB9A;font-size:12px;padding:5px 10px;border-radius:20px}
+.hamburger{display:none;background:none;border:none;color:#fff;font-size:22px}
+.chat{flex:1;overflow-y:auto;padding:24px;max-width:820px;width:100%;margin:0 auto}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;max-width:820px;width:100%;margin:0 auto;text-align:center}
+.center h1{font-family:Georgia,serif;font-weight:400;font-size:38px;margin:16px 0 8px}
+.center p{color:#9A9A9A}
+.center img{width:80px;height:80px;border-radius:20px;object-fit:cover}
+.msg{margin-bottom:24px;display:flex;gap:12px}
 .msg.user{flex-direction:row-reverse}
 .avatar{width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0}
-.avatar-txt{width:36px;height:36px;border-radius:50%;background:#3A3A3A;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;font-size:12px}
+.avatar-txt{width:36px;height:36px;border-radius:50%;background:#3A3A3A;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
 .bubble{max-width:82%;padding:14px 16px;border-radius:14px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-break:break-word}
 .msg.user .bubble{background:#2A2A2A}
 .msg.ai .bubble{background:transparent;padding:14px 4px}
 .bubble img{max-width:100%;border-radius:10px;margin-top:10px}
 .bubble pre{background:#000;border-radius:10px;padding:12px;overflow-x:auto;margin:10px 0;position:relative}
 .bubble code{font-family:Consolas,monospace;font-size:13px}
-.copy-code{position:absolute;top:8px;right:8px;background:#D97757;border:none;color:#fff;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px}
-.send-row{display:flex;justify-content:center;padding:0 20px 20px}
-.send-row .input-wrap{max-width:820px}
-.toast{position:fixed;bottom:20px;right:20px;background:#2A2A2A;border:1px solid #3A3A3A;padding:12px 16px;border-radius:12px;display:none;align-items:center;gap:10px;font-size:14px;z-index:200}
-.toast.show{display:flex}
-@media(max-width:768px){.sidebar{display:none}.center-title{font-size:32px}}
+.copy-code{position:absolute;top:8px;right:8px;background:#D97757;border:none;color:#fff;padding:5px 10px;border-radius:6px;font-size:12px}
+.input-area{padding:14px 20px 18px;max-width:820px;width:100%;margin:0 auto}
+.suggestions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.pill{background:#262626;border:1px solid #333;color:#D6D6D6;padding:8px 13px;border-radius:20px;font-size:13px}
+.pill:hover{border-color:#D97757}
+.input-box{background:#2A2A2A;border:1px solid #3A3A3A;border-radius:18px;padding:10px}
+.preview{display:none;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.preview img{width:90px;height:90px;object-fit:cover;border-radius:10px;position:relative}
+.preview button{position:absolute;top:-6px;right:-6px;background:#ff4444;border:none;color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px}
+.input-row{display:flex;align-items:flex-end;gap:8px}
+.plus-btn{width:38px;height:38px;border-radius:50%;background:#3A3A3A;border:none;color:#fff;font-size:22px;flex-shrink:0}
+textarea{flex:1;background:transparent;border:none;color:#fff;resize:none;outline:none;font-size:15px;font-family:inherit;max-height:150px;padding:8px 0}
+.send-btn{background:#D97757;border:none;color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;flex-shrink:0}
+.toast{position:fixed;bottom:20px;right:20px;background:#2A2A2A;border:1px solid #3A3A3A;padding:12px 16px;border-radius:12px;display:none;z-index:200}
+.toast.show{display:block}
+@media(max-width:768px){
+  .sidebar{position:fixed;left:-280px;top:0;bottom:0;z-index:50;transition:.3s}
+  .sidebar.open{left:0}
+  .hamburger{display:block}
+  .center h1{font-size:28px}
+  .bubble{max-width:88%}
+}
 </style>
 </head>
 <body>
-<div class="sidebar">
-  <div class="side-top"><img src="logo.png" onerror="this.style.display='none'"><b>GV3</b></div>
-  <div class="side-item active" onclick="newChat()"><span class="icon">+</span> Criar</div>
-  <div class="side-item" onclick="focusSearch()"><span class="icon">🔍</span> Procurar</div>
-  <div class="side-item" onclick="fillInput('Meus projetos de programação')"><span class="icon">🗂️</span> Projetos</div>
-  <div class="side-item" onclick="fillInput('Crie um artefato: um site completo')"><span class="icon">✦</span> Artefatos</div>
-  <div class="side-item" onclick="fillInput('Me ajude com código')"><span class="icon">&lt;/&gt;</span> Code <span class="badge">Fazer upgrade</span></div>
-  <div class="side-item" onclick="fillInput('Quais plugins posso usar?')"><span class="icon">🔌</span> Plugins</div>
-  <div class="divider"></div>
-  <div class="side-label"><span>Conversas e tarefas ∨</span><span>☰</span></div>
-  <div class="side-item"><span class="icon">🧠</span> Importar memória <span class="badge">Experimentar</span></div>
-  <div class="side-item"><span class="icon">⚙️</span> Personalizar o GV3 para você <span class="badge">Experimentar</span></div>
+
+<!-- BARRA LATERAL -->
+<div class="sidebar" id="sidebar">
+  <div class="logo-area">
+    <img src="logo.png" onerror="this.style.display='none'">
+    <div><b>GV3</b><small>IA Grátis para Programadores</small></div>
+  </div>
+  <button class="new-chat" onclick="newChat()">+ Novo chat</button>
+  <div class="search-box">🔍 <input id="search" placeholder="Procurar conversa..." oninput="renderRecents()"></div>
+  <div class="recents-label">Histórico</div>
   <div class="recents" id="recents"></div>
-  <div class="side-item" onclick="showAll()">Ver todos</div>
   <div class="side-bottom">
-    <div class="user-info"><div class="user-avatar"><img src="logo.png" onerror="this.parentElement.innerText='G'"></div><div><b>GV3 User</b><br><small>Free ∨</small></div></div>
-    <span>⧉</span>
+    <img src="logo.png" onerror="this.style.display='none'">
+    <div><b>GV3 User</b><br><small>Free • Chave pronta</small></div>
   </div>
 </div>
 
+<!-- ÁREA PRINCIPAL -->
 <div class="main">
-  <div class="topbar"><div class="promo">100% grátis para programadores <a href="#">Ver oferta</a></div><div class="top-right">◐</div></div>
+  <div class="topbar">
+    <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <b>GV3</b>
+    <span class="online">● Online</span>
+  </div>
 
-  <div class="center" id="center">
-    <div class="center-title"><span class="star">✳</span> Pensamentos noturnos</div>
-    <div class="input-wrap">
+  <div class="chat" id="chat" style="display:none"></div>
+
+  <div class="center" id="empty">
+    <img src="logo.png" onerror="this.style.display='none'">
+    <h1>Como posso ajudar?</h1>
+    <p>GV3 - 100% grátis para a comunidade de programação.<br>Mande texto ou uma foto do seu erro.</p>
+  </div>
+
+  <div class="input-area">
+    <div class="suggestions">
+      <button class="pill" onclick="fillInput('O que é Python?')">O que é Python?</button>
+      <button class="pill" onclick="fillInput('Crie um site de loja')">Crie um site de loja</button>
+      <button class="pill" onclick="fillInput('Explique Java para iniciante')">Explique Java</button>
+      <button class="pill" onclick="fillInput('Corrija esse erro: NullPointer')">Corrigir erro Java</button>
+    </div>
+    <div class="input-box">
       <div class="preview" id="preview"></div>
-      <textarea id="input" rows="1" placeholder="Como posso ajudar você hoje?" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"></textarea>
-      <div class="input-bottom">
-        <div class="input-left">
-          <button class="plus-btn" onclick="document.getElementById('fileInput').click()">+</button>
-          <input type="file" id="fileInput" accept="image/*" hidden onchange="handleFile(event)">
-          <div class="toggle"><button class="active" onclick="setMode(this,'Chat')">Chat</button><button onclick="setMode(this,'Programar')">Cowork</button></div>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px">
-          <span class="model">GV3 Grátis ∨</span>
-          <span class="mic" onclick="send()">🎤</span>
-          <span style="font-size:18px;cursor:pointer" onclick="send()">🎙️</span>
-        </div>
+      <div class="input-row">
+        <button class="plus-btn" title="Enviar imagem" onclick="document.getElementById('fileInput').click()">+</button>
+        <input type="file" id="fileInput" accept="image/*" hidden onchange="handleFile(event)">
+        <textarea id="input" rows="1" placeholder="Pergunte qualquer coisa sobre programação... (Ctrl+V cola foto)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"></textarea>
+        <button class="send-btn" onclick="send()">↑</button>
       </div>
     </div>
-    <div class="pills">
-      <button class="pill" onclick="fillInput('Escreva um texto sobre programação')">✎ Escrever</button>
-      <button class="pill" onclick="fillInput('Me ensine Python do zero')">🎓 Aprender</button>
-      <button class="pill" onclick="fillInput('Crie um site completo')">&lt;/&gt; Programar</button>
-      <button class="pill" onclick="fillInput('Me ajude com vida pessoal e estudos')">📄 Vida pessoal</button>
-      <button class="pill" onclick="fillInput('O que você recomenda?')">💡 Escolha do GV3</button>
-    </div>
-  </div>
-
-  <div class="chat" id="chat"></div>
-
-  <div class="send-row" id="sendRow" style="display:none">
-    <div class="input-wrap" style="display:flex;gap:10px;align-items:center">
-      <button class="plus-btn" onclick="document.getElementById('fileInput').click()">+</button>
-      <textarea id="input2" rows="1" placeholder="Pergunte qualquer coisa..." style="flex:1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendFromBottom()}"></textarea>
-      <button onclick="sendFromBottom()" style="background:#D97757;border:none;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer">↑</button>
-    </div>
   </div>
 </div>
 
-<div class="menu" id="menu"><button onclick="togglePin()">📌 Fixar / Desfixar</button><button onclick="deleteChat()">🗑️ Excluir</button></div>
-<div class="toast" id="toast"><span style="color:#4CAF50">✔</span> Conversa excluída <span onclick="hideToast()" style="cursor:pointer;margin-left:10px">✕</span></div>
+<div class="menu" id="menu">
+  <button onclick="togglePin()">📌 Fixar / Desfixar</button>
+  <button onclick="deleteChat()">🗑️ Apagar conversa</button>
+</div>
+<div class="toast" id="toast">✔ Conversa apagada</div>
 
 <script>
+// ===== HISTÓRICO SALVO NO NAVEGADOR =====
 let chats = JSON.parse(localStorage.getItem('gv3_chats')||'[]');
-let currentId = null, pinned = JSON.parse(localStorage.getItem('gv3_pinned')||'[]');
-let pendingImage = null, menuId = null, mode='Chat';
-function save(){ localStorage.setItem('gv3_chats', JSON.stringify(chats)); localStorage.setItem('gv3_pinned', JSON.stringify(pinned)); renderRecents(); }
-function setMode(btn,m){ document.querySelectorAll('.toggle button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); mode=m; }
-function newChat(){ currentId = Date.now().toString(); chats.unshift({id:currentId, title:'Nova conversa', messages:[]}); save(); showChat(); }
-function fillInput(t){ document.getElementById('input').value=t; document.getElementById('input').focus(); if(currentId) { document.getElementById('input2').value=t; } }
-function focusSearch(){ alert('Procurar: digite no campo de busca dos Recentes - em breve pesquisa completa'); }
-function showAll(){ renderRecents(); }
+let pinned = JSON.parse(localStorage.getItem('gv3_pinned')||'[]');
+let currentId = null, pendingImage = null, menuId = null;
+
+function save(){
+  localStorage.setItem('gv3_chats', JSON.stringify(chats));
+  localStorage.setItem('gv3_pinned', JSON.stringify(pinned));
+  renderRecents();
+}
+
+// ===== NOVO CHAT =====
+function newChat(){
+  currentId = Date.now().toString();
+  chats.unshift({id:currentId, title:'Nova conversa', messages:[]});
+  save(); showChat(); renderChat();
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+// ===== SUGESTÃO SÓ PREENCHE, NÃO ENVIA =====
+function fillInput(t){ document.getElementById('input').value=t; document.getElementById('input').focus(); }
+
+// ===== RENDERIZAR HISTÓRICO =====
 function renderRecents(){
-  const el=document.getElementById('recents'); el.innerHTML='';
-  const sorted=[...chats].sort((a,b)=>(pinned.includes(b.id)?1:0)-(pinned.includes(a.id)?1:0));
-  sorted.forEach(c=>{
-    const d=document.createElement('div'); d.className='recent'+(c.id===currentId?' active':'');
-    d.innerHTML=`<span>${pinned.includes(c.id)?'📌 ':''}${c.title}</span><span class="dots" onclick="openMenu(event,'${c.id}')">⋮</span>`;
-    d.onclick=(e)=>{ if(e.target.className!=='dots'){ currentId=c.id; showChat(); renderRecents(); } };
+  const q = (document.getElementById('search').value||'').toLowerCase();
+  const el = document.getElementById('recents'); el.innerHTML='';
+  // Fixados primeiro, depois os mais recentes
+  const sorted = [...chats].sort((a,b)=>(pinned.includes(b.id)?1:0)-(pinned.includes(a.id)?1:0));
+  sorted.filter(c=>c.title.toLowerCase().includes(q)).forEach(c=>{
+    const d=document.createElement('div');
+    d.className='recent'+(c.id===currentId?' active':'')+(pinned.includes(c.id)?' pinned':'');
+    d.innerHTML=`<span>${pinned.includes(c.id)?'📌 ':''}${c.title}</span><span class="actions"><button title="Fixar" onclick="event.stopPropagation();menuId='${c.id}';togglePin()">📌</button><button title="Apagar" onclick="event.stopPropagation();menuId='${c.id}';deleteChat()">🗑️</button></span>`;
+    d.onclick=()=>{ currentId=c.id; showChat(); renderChat(); renderRecents(); document.getElementById('sidebar').classList.remove('open'); };
+    d.oncontextmenu=(e)=>{ e.preventDefault(); openMenu(e,c.id); };
     el.appendChild(d);
   });
+  if(!el.innerHTML) el.innerHTML='<p style="color:#888;font-size:13px;padding:10px">Nenhuma conversa ainda.</p>';
 }
-function openMenu(e,id){ e.stopPropagation(); menuId=id; const m=document.getElementById('menu'); m.style.display='block'; m.style.left=e.pageX-140+'px'; m.style.top=e.pageY+'px'; }
+
+function openMenu(e,id){ menuId=id; const m=document.getElementById('menu'); m.style.display='block'; m.style.left=Math.min(e.pageX, window.innerWidth-170)+'px'; m.style.top=e.pageY+'px'; }
 document.addEventListener('click',()=>{ document.getElementById('menu').style.display='none'; });
-function togglePin(){ if(pinned.includes(menuId)) pinned=pinned.filter(x=>x!==menuId); else pinned.push(menuId); save(); }
-function deleteChat(){ chats=chats.filter(c=>c.id!==menuId); pinned=pinned.filter(x=>x!==menuId); if(currentId===menuId){ currentId=null; document.getElementById('center').style.display='flex'; document.getElementById('chat').classList.remove('show'); document.getElementById('sendRow').style.display='none'; } save(); showToast(); }
-function showToast(){ const t=document.getElementById('toast'); t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000); }
-function hideToast(){ document.getElementById('toast').classList.remove('show'); }
-function showChat(){
-  document.getElementById('center').style.display='none';
-  document.getElementById('chat').classList.add('show');
-  document.getElementById('sendRow').style.display='flex';
-  renderChat();
+
+// ===== FIXAR / APAGAR =====
+function togglePin(){
+  if(pinned.includes(menuId)) pinned=pinned.filter(x=>x!==menuId);
+  else pinned.push(menuId);
+  save();
 }
+function deleteChat(){
+  chats=chats.filter(c=>c.id!==menuId);
+  pinned=pinned.filter(x=>x!==menuId);
+  if(currentId===menuId){ currentId=null; showEmpty(); }
+  save(); renderChat();
+  const t=document.getElementById('toast'); t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function showChat(){ document.getElementById('empty').style.display='none'; document.getElementById('chat').style.display='block'; }
+function showEmpty(){ document.getElementById('empty').style.display='flex'; document.getElementById('chat').style.display='none'; document.getElementById('chat').innerHTML=''; }
+
+// ===== RENDERIZAR CONVERSA =====
 function renderChat(){
   const chat=document.getElementById('chat'); chat.innerHTML='';
   if(!currentId) return;
   const c=chats.find(x=>x.id===currentId); if(!c) return;
   c.messages.forEach(m=>{
     const div=document.createElement('div'); div.className='msg '+(m.role==='user'?'user':'ai');
-    div.innerHTML = m.role==='user' ? `<div class="avatar-txt">Você</div><div class="bubble">${escapeHtml(m.content)}${m.image?`<img src="${m.image}">`:''}</div>` : `<img src="logo.png" class="avatar" onerror="this.outerHTML='<div class=avatar-txt>GV3</div>'"><div class="bubble">${formatCode(m.content)}</div>`;
+    div.innerHTML = m.role==='user'
+      ? `<div class="avatar-txt">Você</div><div class="bubble">${escapeHtml(m.content)}${m.image?`<img src="${m.image}">`:''}</div>`
+      : `<img src="logo.png" class="avatar" onerror="this.outerHTML='<div class=avatar-txt>GV3</div>'"><div class="bubble">${formatCode(m.content)}</div>`;
     chat.appendChild(div);
   });
   chat.scrollTop=chat.scrollHeight;
 }
 function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function formatCode(text){ let html=escapeHtml(text); html=html.replace(/```(\w*)\n([\s\S]*?)```/g,(m,lang,code)=>`<pre><button class="copy-code" onclick="copyCode(this)">Copiar</button><code>${code}</code></pre>`); return html; }
+function formatCode(text){
+  let html=escapeHtml(text);
+  html=html.replace(/```(\w*)\n([\s\S]*?)```/g,(m,lang,code)=>`<pre><button class="copy-code" onclick="copyCode(this)">Copiar</button><code>${code}</code></pre>`);
+  return html;
+}
 function copyCode(btn){ navigator.clipboard.writeText(btn.parentElement.querySelector('code').innerText); btn.innerText='Copiado!'; setTimeout(()=>btn.innerText='Copiar',1500); }
+
+// ===== ENVIAR MENSAGEM + IMAGEM =====
 async function send(){
   const input=document.getElementById('input'); const text=input.value.trim();
   if(!text && !pendingImage) return;
   if(!currentId) newChat();
   const c=chats.find(x=>x.id===currentId);
-  if(c.messages.length===0) c.title=text.slice(0,30)||'Foto enviada';
-  c.messages.push({role:'user', content: (mode==='Programar'?'[Cowork / Programar] ':'')+text, image:pendingImage});
-  const imgToSend=pendingImage; pendingImage=null; document.getElementById('preview').style.display='none'; document.getElementById('preview').innerHTML='';
-  input.value=''; document.getElementById('input2').value=''; save(); showChat();
+  if(c.messages.length===0) c.title=text.slice(0,35)||'Foto enviada';
+  c.messages.push({role:'user', content:text, image:pendingImage});
+  const imgToSend=pendingImage; pendingImage=null;
+  document.getElementById('preview').style.display='none'; document.getElementById('preview').innerHTML='';
+  input.value=''; save(); showChat(); renderChat();
   const typing=document.createElement('div'); typing.className='msg ai'; typing.innerHTML=`<img src="logo.png" class="avatar" onerror="this.outerHTML='<div class=avatar-txt>GV3</div>'"><div class="bubble">GV3 digitando...</div>`; document.getElementById('chat').appendChild(typing);
   try{
     const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:c.messages.map(m=>({role:m.role,content:m.content})),image:imgToSend})});
     const data=await res.json();
-    c.messages.push({role:'assistant',content:data.reply||('Erro: '+(data.error||'sem resposta'))});
-  }catch(e){ c.messages.push({role:'assistant',content:'Erro ao conectar com GV3. Tente de novo.'}); }
+    c.messages.push({role:'assistant', content:data.reply||('Erro: '+(data.error||'sem resposta'))});
+  }catch(e){
+    c.messages.push({role:'assistant', content:'Estou em modo demonstração (sem /api/chat). Conecte seu backend Groq para respostas reais. Sua mensagem foi: '+text});
+  }
   save(); renderChat();
 }
-function sendFromBottom(){ const b=document.getElementById('input2'); document.getElementById('input').value=b.value; send(); }
-function handleFile(e){ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ pendingImage=r.result; const p=document.getElementById('preview'); p.style.display='flex'; p.innerHTML=`<img src="${r.result}">`; }; r.readAsDataURL(f); }
+
+// ===== UPLOAD DE IMAGEM =====
+function handleFile(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{
+    pendingImage=r.result;
+    const p=document.getElementById('preview'); p.style.display='flex';
+    p.innerHTML=`<div style="position:relative"><img src="${r.result}"><button onclick="pendingImage=null;this.parentElement.parentElement.style.display='none'">×</button></div>`;
+  }; r.readAsDataURL(f);
+}
+// Ctrl+V cola foto
 document.addEventListener('paste',(e)=>{
   const item=[...e.clipboardData.items].find(i=>i.type.startsWith('image/')); if(!item) return;
-  const f=item.getAsFile(); const r=new FileReader(); r.onload=()=>{ pendingImage=r.result; const p=document.getElementById('preview'); p.style.display='flex'; p.innerHTML=`<img src="${r.result}">`; }; r.readAsDataURL(f);
+  const f=item.getAsFile(); const r=new FileReader(); r.onload=()=>{
+    pendingImage=r.result;
+    const p=document.getElementById('preview'); p.style.display='flex';
+    p.innerHTML=`<div style="position:relative"><img src="${r.result}"><button onclick="pendingImage=null;this.parentElement.parentElement.style.display='none'">×</button></div>`;
+  }; r.readAsDataURL(f);
 });
+document.getElementById('input').addEventListener('input',function(){ this.style.height='auto'; this.style.height=this.scrollHeight+'px'; });
 renderRecents();
 </script>
 </body>
