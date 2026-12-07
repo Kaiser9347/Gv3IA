@@ -3,16 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GV3 - IA Grátis para Programadores</title>
-<link rel="icon" href="logo.png">
+<title>Chatbot</title>
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Inter,'Segoe UI',system-ui,sans-serif;background:#1E1E1E;color:#E8E8E8;display:flex;height:100vh;overflow:hidden}
 button{cursor:pointer}
-/* SIDEBAR */
 .sidebar{width:270px;background:#171717;border-right:1px solid #2A2A2A;display:flex;flex-direction:column;padding:14px 12px;flex-shrink:0}
 .logo-area{display:flex;align-items:center;gap:10px;padding:6px 8px 16px}
-.logo-area img{width:32px;height:32px;border-radius:8px;object-fit:cover}
+.logo-icon{width:38px;height:38px;border-radius:10px;background:#D97757;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .logo-area b{font-family:Georgia,serif;font-weight:400;font-size:22px}
 .logo-area small{display:block;font-size:11px;color:#9A9A9A;font-family:Inter,sans-serif}
 .new-chat{background:#D97757;color:#fff;border:none;padding:12px;border-radius:12px;font-size:14px;font-weight:600;margin-bottom:14px}
@@ -33,10 +32,8 @@ button{cursor:pointer}
 .menu button{display:block;width:100%;text-align:left;background:none;border:none;color:#fff;padding:11px 14px;font-size:14px}
 .menu button:hover{background:#3A3A3A}
 .side-bottom{border-top:1px solid #2A2A2A;padding:12px 10px 4px;display:flex;align-items:center;gap:9px}
-.side-bottom img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.side-bottom .user-icon{width:28px;height:28px;border-radius:50%;background:#D97757;display:flex;align-items:center;justify-content:center;font-size:13px}
 .side-bottom b{font-size:13px}
-.side-bottom small{font-size:11px;color:#9A9A9A}
-/* MAIN */
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #2A2A2A}
 .topbar b{font-family:Georgia,serif;font-weight:400}
@@ -46,10 +43,10 @@ button{cursor:pointer}
 .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;max-width:820px;width:100%;margin:0 auto;text-align:center}
 .center h1{font-family:Georgia,serif;font-weight:400;font-size:38px;margin:16px 0 8px}
 .center p{color:#9A9A9A}
-.center img{width:80px;height:80px;border-radius:20px;object-fit:cover}
+.center .big-icon{width:80px;height:80px;border-radius:20px;background:#D97757;display:flex;align-items:center;justify-content:center;font-size:42px}
 .msg{margin-bottom:24px;display:flex;gap:12px}
 .msg.user{flex-direction:row-reverse}
-.avatar{width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.avatar{width:36px;height:36px;border-radius:10px;background:#D97757;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
 .avatar-txt{width:36px;height:36px;border-radius:50%;background:#3A3A3A;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
 .bubble{max-width:82%;padding:14px 16px;border-radius:14px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-break:break-word}
 .msg.user .bubble{background:#2A2A2A}
@@ -64,8 +61,7 @@ button{cursor:pointer}
 .pill:hover{border-color:#D97757}
 .input-box{background:#2A2A2A;border:1px solid #3A3A3A;border-radius:18px;padding:10px}
 .preview{display:none;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.preview img{width:90px;height:90px;object-fit:cover;border-radius:10px;position:relative}
-.preview button{position:absolute;top:-6px;right:-6px;background:#ff4444;border:none;color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px}
+.preview img{width:90px;height:90px;object-fit:cover;border-radius:10px}
 .input-row{display:flex;align-items:flex-end;gap:8px}
 .plus-btn{width:38px;height:38px;border-radius:50%;background:#3A3A3A;border:none;color:#fff;font-size:22px;flex-shrink:0}
 textarea{flex:1;background:transparent;border:none;color:#fff;resize:none;outline:none;font-size:15px;font-family:inherit;max-height:150px;padding:8px 0}
@@ -82,37 +78,34 @@ textarea{flex:1;background:transparent;border:none;color:#fff;resize:none;outlin
 </style>
 </head>
 <body>
-
-<!-- BARRA LATERAL -->
 <div class="sidebar" id="sidebar">
   <div class="logo-area">
-    <img src="logo.png" onerror="this.style.display='none'">
-    <div><b>GV3</b><small>IA Grátis para Programadores</small></div>
+    <div class="logo-icon">💬</div>
+    <div><b>Chatbot</b><small>IA Grátis para Programadores</small></div>
   </div>
   <button class="new-chat" onclick="newChat()">+ Novo chat</button>
   <div class="search-box">🔍 <input id="search" placeholder="Procurar conversa..." oninput="renderRecents()"></div>
   <div class="recents-label">Histórico</div>
   <div class="recents" id="recents"></div>
   <div class="side-bottom">
-    <img src="logo.png" onerror="this.style.display='none'">
-    <div><b>GV3 User</b><br><small>Free • Chave pronta</small></div>
+    <div class="user-icon">👤</div>
+    <div><b>Usuário</b></div>
   </div>
 </div>
 
-<!-- ÁREA PRINCIPAL -->
 <div class="main">
   <div class="topbar">
     <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
-    <b>GV3</b>
+    <b>Chatbot</b>
     <span class="online">● Online</span>
   </div>
 
   <div class="chat" id="chat" style="display:none"></div>
 
   <div class="center" id="empty">
-    <img src="logo.png" onerror="this.style.display='none'">
+    <div class="big-icon">💬</div>
     <h1>Como posso ajudar?</h1>
-    <p>GV3 - 100% grátis para a comunidade de programação.<br>Mande texto ou uma foto do seu erro.</p>
+    <p>Chatbot - 100% grátis para a comunidade de programação.<br>Mande texto ou uma foto do seu erro.</p>
   </div>
 
   <div class="input-area">
@@ -141,33 +134,25 @@ textarea{flex:1;background:transparent;border:none;color:#fff;resize:none;outlin
 <div class="toast" id="toast">✔ Conversa apagada</div>
 
 <script>
-// ===== HISTÓRICO SALVO NO NAVEGADOR =====
-let chats = JSON.parse(localStorage.getItem('gv3_chats')||'[]');
-let pinned = JSON.parse(localStorage.getItem('gv3_pinned')||'[]');
+let chats = JSON.parse(localStorage.getItem('chatbot_chats')||'[]');
+let pinned = JSON.parse(localStorage.getItem('chatbot_pinned')||'[]');
 let currentId = null, pendingImage = null, menuId = null;
 
 function save(){
-  localStorage.setItem('gv3_chats', JSON.stringify(chats));
-  localStorage.setItem('gv3_pinned', JSON.stringify(pinned));
+  localStorage.setItem('chatbot_chats', JSON.stringify(chats));
+  localStorage.setItem('chatbot_pinned', JSON.stringify(pinned));
   renderRecents();
 }
-
-// ===== NOVO CHAT =====
 function newChat(){
   currentId = Date.now().toString();
   chats.unshift({id:currentId, title:'Nova conversa', messages:[]});
   save(); showChat(); renderChat();
   document.getElementById('sidebar').classList.remove('open');
 }
-
-// ===== SUGESTÃO SÓ PREENCHE, NÃO ENVIA =====
 function fillInput(t){ document.getElementById('input').value=t; document.getElementById('input').focus(); }
-
-// ===== RENDERIZAR HISTÓRICO =====
 function renderRecents(){
   const q = (document.getElementById('search').value||'').toLowerCase();
   const el = document.getElementById('recents'); el.innerHTML='';
-  // Fixados primeiro, depois os mais recentes
   const sorted = [...chats].sort((a,b)=>(pinned.includes(b.id)?1:0)-(pinned.includes(a.id)?1:0));
   sorted.filter(c=>c.title.toLowerCase().includes(q)).forEach(c=>{
     const d=document.createElement('div');
@@ -179,11 +164,8 @@ function renderRecents(){
   });
   if(!el.innerHTML) el.innerHTML='<p style="color:#888;font-size:13px;padding:10px">Nenhuma conversa ainda.</p>';
 }
-
 function openMenu(e,id){ menuId=id; const m=document.getElementById('menu'); m.style.display='block'; m.style.left=Math.min(e.pageX, window.innerWidth-170)+'px'; m.style.top=e.pageY+'px'; }
 document.addEventListener('click',()=>{ document.getElementById('menu').style.display='none'; });
-
-// ===== FIXAR / APAGAR =====
 function togglePin(){
   if(pinned.includes(menuId)) pinned=pinned.filter(x=>x!==menuId);
   else pinned.push(menuId);
@@ -196,11 +178,8 @@ function deleteChat(){
   save(); renderChat();
   const t=document.getElementById('toast'); t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500);
 }
-
 function showChat(){ document.getElementById('empty').style.display='none'; document.getElementById('chat').style.display='block'; }
 function showEmpty(){ document.getElementById('empty').style.display='flex'; document.getElementById('chat').style.display='none'; document.getElementById('chat').innerHTML=''; }
-
-// ===== RENDERIZAR CONVERSA =====
 function renderChat(){
   const chat=document.getElementById('chat'); chat.innerHTML='';
   if(!currentId) return;
@@ -209,7 +188,7 @@ function renderChat(){
     const div=document.createElement('div'); div.className='msg '+(m.role==='user'?'user':'ai');
     div.innerHTML = m.role==='user'
       ? `<div class="avatar-txt">Você</div><div class="bubble">${escapeHtml(m.content)}${m.image?`<img src="${m.image}">`:''}</div>`
-      : `<img src="logo.png" class="avatar" onerror="this.outerHTML='<div class=avatar-txt>GV3</div>'"><div class="bubble">${formatCode(m.content)}</div>`;
+      : `<div class="avatar">💬</div><div class="bubble">${formatCode(m.content)}</div>`;
     chat.appendChild(div);
   });
   chat.scrollTop=chat.scrollHeight;
@@ -221,8 +200,6 @@ function formatCode(text){
   return html;
 }
 function copyCode(btn){ navigator.clipboard.writeText(btn.parentElement.querySelector('code').innerText); btn.innerText='Copiado!'; setTimeout(()=>btn.innerText='Copiar',1500); }
-
-// ===== ENVIAR MENSAGEM + IMAGEM =====
 async function send(){
   const input=document.getElementById('input'); const text=input.value.trim();
   if(!text && !pendingImage) return;
@@ -233,33 +210,30 @@ async function send(){
   const imgToSend=pendingImage; pendingImage=null;
   document.getElementById('preview').style.display='none'; document.getElementById('preview').innerHTML='';
   input.value=''; save(); showChat(); renderChat();
-  const typing=document.createElement('div'); typing.className='msg ai'; typing.innerHTML=`<img src="logo.png" class="avatar" onerror="this.outerHTML='<div class=avatar-txt>GV3</div>'"><div class="bubble">GV3 digitando...</div>`; document.getElementById('chat').appendChild(typing);
+  const typing=document.createElement('div'); typing.className='msg ai'; typing.innerHTML=`<div class="avatar">💬</div><div class="bubble">Chatbot digitando...</div>`; document.getElementById('chat').appendChild(typing);
   try{
     const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:c.messages.map(m=>({role:m.role,content:m.content})),image:imgToSend})});
     const data=await res.json();
     c.messages.push({role:'assistant', content:data.reply||('Erro: '+(data.error||'sem resposta'))});
   }catch(e){
-    c.messages.push({role:'assistant', content:'Estou em modo demonstração (sem /api/chat). Conecte seu backend Groq para respostas reais. Sua mensagem foi: '+text});
+    c.messages.push({role:'assistant', content:'Estou em modo demonstração (sem /api/chat). Conecte seu backend para respostas reais. Sua mensagem foi: '+text});
   }
   save(); renderChat();
 }
-
-// ===== UPLOAD DE IMAGEM =====
 function handleFile(e){
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader(); r.onload=()=>{
     pendingImage=r.result;
     const p=document.getElementById('preview'); p.style.display='flex';
-    p.innerHTML=`<div style="position:relative"><img src="${r.result}"><button onclick="pendingImage=null;this.parentElement.parentElement.style.display='none'">×</button></div>`;
+    p.innerHTML=`<div style="position:relative"><img src="${r.result}"><button onclick="pendingImage=null;this.parentElement.parentElement.style.display='none'" style="position:absolute;top:-6px;right:-6px;background:#ff4444;border:none;color:#fff;width:20px;height:20px;border-radius:50%">×</button></div>`;
   }; r.readAsDataURL(f);
 }
-// Ctrl+V cola foto
 document.addEventListener('paste',(e)=>{
   const item=[...e.clipboardData.items].find(i=>i.type.startsWith('image/')); if(!item) return;
   const f=item.getAsFile(); const r=new FileReader(); r.onload=()=>{
     pendingImage=r.result;
     const p=document.getElementById('preview'); p.style.display='flex';
-    p.innerHTML=`<div style="position:relative"><img src="${r.result}"><button onclick="pendingImage=null;this.parentElement.parentElement.style.display='none'">×</button></div>`;
+    p.innerHTML=`<div style="position:relative"><img src="${r.result}"><button onclick="pendingImage=null;this.parentElement.parentElement.style.display='none'" style="position:absolute;top:-6px;right:-6px;background:#ff4444;border:none;color:#fff;width:20px;height:20px;border-radius:50%">×</button></div>`;
   }; r.readAsDataURL(f);
 });
 document.getElementById('input').addEventListener('input',function(){ this.style.height='auto'; this.style.height=this.scrollHeight+'px'; });
